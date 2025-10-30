@@ -1,0 +1,25 @@
+{
+  "phase": 5,
+  "name": "Voice Input (Deepgram)",
+  "status": "completed",
+  "tests_passed": 13,
+  "tests_failed": 0,
+  "coverage": "",
+  "artifacts": [
+    "apps/api/routes_voice_stream.py",
+    "apps/api/routes_voice.py",
+    "apps/api/clients_speech.py",
+    "apps/streamlit/pages/Voice.py",
+    "apps/api/tests/test_voice_stream.py"
+  ],
+  "key_features": [
+    "Realtime Deepgram streaming",
+    "Streamlit live mic",
+    "REST fallback",
+    "Async test via websockets"
+  ],
+  "pending_tasks": [],
+  "next_phase": 6,
+  "notes": "Phase 5 real-time voice input integrated (Deepgram streaming + REST fallback + mock-safe tests).",
+  "timestamp": "2025-10-29T18:05:42.931947+00:00"
+}

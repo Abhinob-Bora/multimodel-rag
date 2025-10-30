@@ -1,0 +1,29 @@
+{
+  "phase": 7,
+  "name": "Reporting, Validation & Observability",
+  "status": "completed",
+  "tests_passed": 21,
+  "tests_failed": 0,
+  "coverage": "",
+  "artifacts": [
+    "apps/api/obs/tracing.py",
+    "apps/api/routes_ingest.py",
+    "apps/api/routes_chat.py",
+    "apps/api/ingest_utils.py",
+    "evaluation/cases.yaml",
+    "evaluation/llm_judge.py",
+    "evaluation/eval_runner.py",
+    "apps/streamlit/pages/Ops.py"
+  ],
+  "key_features": [
+    "Latency tracing",
+    "Citation metrics",
+    "LLM judge",
+    "Ops dashboard",
+    "Eval harness"
+  ],
+  "pending_tasks": [],
+  "next_phase": 8,
+  "notes": "Phase 7 complete: Observability & Self-Eval with metrics, judge, and dashboard.",
+  "timestamp": "2025-10-29T19:19:52.395331+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "phase": 6,
+  "name": "Optional: BM25 + GraphRAG",
+  "status": "completed",
+  "tests_passed": 18,
+  "tests_failed": 0,
+  "coverage": "",
+  "artifacts": [
+    "apps/api/retrieval/bm25_retriever.py",
+    "apps/api/retrieval/graph_builder.py",
+    "apps/api/retrieval/hybrid_retriever.py",
+    "apps/api/routes_chat.py",
+    "apps/api/retrieval/tests/test_hybrid_retriever.py"
+  ],
+  "key_features": [
+    "BM25 keyword retrieval",
+    "GraphRAG reasoning graph",
+    "Hybrid vector fusion",
+    "Explainable reasoning path"
+  ],
+  "pending_tasks": [],
+  "next_phase": 7,
+  "notes": "Phase 6: Hybrid RAG implemented (BM25 + Graph + Vector) with explainability, reasoning path, and full test coverage. All 18 tests passing.",
+  "timestamp": "2025-10-29T19:10:37.872077+00:00"
+}

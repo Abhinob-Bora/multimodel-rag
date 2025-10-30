@@ -1,0 +1,15 @@
+{
+  "id": 7,
+  "name": "Reporting, Validation & Observability",
+  "goal": "Auto phase reports (JSON+MD), eval harness, telemetry.",
+  "tasks": [
+    "hooks post-phase \u2192 run pytest, collect metrics, write reports/phase_X.{json,md}",
+    "basic OpenTelemetry traces; Redis/web cache"
+  ],
+  "tests": [
+    "tests/test_report_hook.py (report files exist)"
+  ],
+  "completion": [
+    "Each phase ends with a machine- and human-readable report"
+  ]
+}

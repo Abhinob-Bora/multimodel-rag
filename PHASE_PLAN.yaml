@@ -1,0 +1,124 @@
+project: voice-multimodal-agentic-rag
+owner: you
+frontend: streamlit
+backend: fastapi
+vectorstore: pinecone
+search: serper
+speech: deepgram
+llm: groq
+
+phases:
+  - id: 0
+    name: Scaffold & Environment
+    goal: Repo layout, Docker, basic health endpoints, wiring.
+    tasks:
+      - Create repo structure: apps/api, apps/streamlit, workers, hooks, reports, tests
+      - Docker Compose with FastAPI (8000), Streamlit (8501), Redis, MinIO (optional)
+      - FastAPI /healthz endpoint, Streamlit "Backend Connected ✅"
+      - Example .env.template with API keys (placeholders)
+    tests:
+      - apps/api/tests/test_healthz.py
+      - apps/streamlit/tests/test_app_starts.py
+    completion:
+      - Docker up, /healthz returns 200, Streamlit page loads
+  - id: 1
+    name: PDF Ingest (Text) + Page Rendering
+    goal: PyMuPDF parse, semantic chunking, text embeddings to Pinecone, page PNGs.
+    tasks:
+      - /ingest route (FastAPI)
+      - PyMuPDF text + bbox extraction per page
+      - Semantic chunking (300–800 tokens, overlap)
+      - 'Text embeddings → Pinecone namespace=text'
+      - 'Render per-page PNG to /storage/{doc_id}/p{n}.png'
+    tests:
+      - tests/test_ingest.py (ingest returns page count; PNGs exist; Pinecone count > 0)
+    completion:
+      - '"Ingested N pages" visible; samples listed in /inspect'
+  - id: 2
+    name: Chat MVP (Text) with Citations
+    goal: Streamlit chat + /chat route using Pinecone text; show page-image citations.
+    tasks:
+      - Chat UI with streaming tokens
+      - Constrained generation (Groq)
+      - Citation JSON with doc_id/page/chunk_id/page_image_url
+    tests:
+      - tests/test_chat_basic.py
+    completion:
+      - 'Q → A + working PDF page-image citations'
+  - id: 3
+    name: Web Retrieval + Fusion
+    goal: Serper web search; fuse local + web; rerank; source toggles.
+    tasks:
+      - serper search, fetch, clean, chunk, embed (tag source=web)
+      - fusion (MMR/cosine) and dedup
+      - UI toggles (PDF/Web)
+    tests:
+      - tests/test_hybrid_retrieval.py
+    completion:
+      - Query returns both PDF + web citations
+  - id: 4
+    name: Multimodal RAG (Images)
+    goal: Image extraction, VLM captions, image embeddings, image retrieval.
+    tasks:
+      - Extract figures; caption via VLM
+      - 'CLIP/OpenCLIP embeddings → Pinecone namespace=image'
+      - UI figure thumbnails + page link
+    tests:
+      - tests/test_image_retrieval.py
+    completion:
+      - Visual question grounded with figure citation
+  - id: 5
+    name: Voice Input (Deepgram)
+    goal: 'Speech → text → chat; start with REST, optional realtime.'
+    tasks:
+      - Streamlit mic recorder; /deepgram-token
+      - 'REST transcription MVP; optional WS realtime'
+    tests:
+      - 'tests/test_voice_input.py (wav → transcript → answer)'
+    completion:
+      - 'Voice Q → A with citations'
+  - id: 6
+    name: 'Optional: BM25 + GraphRAG'
+    goal: Elastic BM25 + Neo4j/NetworkX graph; hybrid retrieval.
+    tasks:
+      - Index pages in BM25
+      - Entity/relation extraction; graph store
+      - 'Query-time graph hops → spans'
+    tests:
+      - tests/test_graph_bm25.py
+    completion:
+      - Entity questions return graph-informed citations
+  - id: 7
+    name: Reporting, Validation & Observability
+    goal: Auto phase reports (JSON+MD), eval harness, telemetry.
+    tasks:
+      - 'hooks post-phase → run pytest, collect metrics, write reports/phase_X.{json,md}'
+      - basic OpenTelemetry traces; Redis/web cache
+    tests:
+      - tests/test_report_hook.py (report files exist)
+    completion:
+      - Each phase ends with a machine- and human-readable report
+
+reports:
+  format_json: |
+    {
+      "phase": <int>,
+      "name": "<string>",
+      "status": "completed|failed|partial",
+      "tests_passed": <int>,
+      "tests_failed": <int>,
+      "coverage": "<optional string>",
+      "artifacts": ["paths..."],
+      "key_features": ["..."],
+      "pending_tasks": ["..."],
+      "next_phase": <int>,
+      "notes": "<string>"
+    }
+  format_md: |
+    # Phase {phase}: {name} — {status}
+    **Tests:** {tests_passed} passed, {tests_failed} failed
+    **Artifacts:** {artifacts}
+    **Key Features:** {key_features}
+    **Pending:** {pending_tasks}
+    **Next:** {next_phase}
+    **Notes:** {notes}

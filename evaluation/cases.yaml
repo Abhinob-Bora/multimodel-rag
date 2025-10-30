@@ -1,0 +1,18 @@
+meta:
+  name: "ai_report_smoke"
+  doc_id: "ai_report_2025"
+  allow_web: true
+
+cases:
+  - id: kf_summary
+    question: "Summarize the key findings of the AI Report 2025."
+    must_include: ["AI", "2025"]
+  
+  - id: fig2
+    question: "What does figure 2 show in this report?"
+    must_include: ["figure", "page"]
+  
+  - id: compare_web
+    question: "Compare this report's 2025 outlook with current web news on generative AI."
+    must_include: ["2025", "generative"]
+

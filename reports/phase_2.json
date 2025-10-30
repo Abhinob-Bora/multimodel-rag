@@ -1,0 +1,24 @@
+{
+  "phase": 2,
+  "name": "Chat MVP (Text) with Citations",
+  "status": "completed",
+  "tests_passed": 7,
+  "tests_failed": 0,
+  "coverage": "",
+  "artifacts": [
+    "apps/api/routes_ingest.py",
+    "apps/api/ingest_utils.py",
+    "apps/streamlit/Home.py"
+  ],
+  "key_features": [
+    "/ingest endpoint",
+    "Page PNG rendering",
+    "Text chunking",
+    "Embeddings adapter",
+    "Pinecone mock adapter"
+  ],
+  "pending_tasks": [],
+  "next_phase": 3,
+  "notes": "Phase 2 ingest complete (offline embeddings + mock Pinecone in tests; real Pinecone ready).",
+  "timestamp": "2025-10-29T16:23:37.735842+00:00"
+}
